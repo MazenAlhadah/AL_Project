@@ -24,7 +24,7 @@ pip install numpy matplotlib
 
 ## How to Run
 
-## 1. Install tkinter library
+### 1. Install tkinter library
 ```bash
 sudo apt install python3-tk # For Debian/Ubuntu
 sudo pacman -S tk # For Arch
