@@ -1,6 +1,6 @@
 # Sudoku Puzzle Solver — Backtracking & Cultural Algorithm
 
-An intelligent Sudoku puzzle solver implementing both the **Backtracking Algorithm (DFS / MRV)** and the **Cultural Algorithm (Population Space + Situational & Normative Belief Space)** in Python 3.9+, with a desktop Tkinter GUI and reproducible experimental suite.
+An intelligent Sudoku puzzle solver implementing both the **Backtracking Algorithm (DFS / MRV)** and the **Cultural Algorithm (Population Space + Situational & Normative Belief Space)** in Python 3, with a desktop Tkinter GUI and reproducible experimental suite.
 
 ## Project Structure
 
@@ -14,7 +14,7 @@ An intelligent Sudoku puzzle solver implementing both the **Backtracking Algorit
 
 ## Requirements
 
-- Python 3.9+ (with built-in `tkinter` for GUI)
+- Python 3 (with built-in `tkinter` for GUI)
 - `numpy`
 - `matplotlib` (for running `experiments.py`)
 
