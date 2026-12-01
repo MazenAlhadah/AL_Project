@@ -27,8 +27,8 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from typing import Dict, List, Optional, Set, Tuple
 
-from backtracking_solver import BacktrackingResult, BacktrackingSudokuSolver
-from cultural_solver import CulturalResult, CulturalSudokuSolver
+from Algorithms.backtracking_solver import BacktrackingResult, BacktrackingSudokuSolver
+from Algorithms.cultural_solver import CulturalResult, CulturalSudokuSolver
 from sudoku_utils import (
     GRID_CONFIGS,
     PRESET_PUZZLES,

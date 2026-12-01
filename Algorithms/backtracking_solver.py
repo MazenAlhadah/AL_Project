@@ -11,6 +11,13 @@ import time
 from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 
+import os
+import sys
+
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ROOT_DIR)
+
 from sudoku_utils import get_box_dims
 
 

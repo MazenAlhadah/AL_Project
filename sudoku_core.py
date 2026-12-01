@@ -2,12 +2,12 @@
 sudoku_core.py
 Backward-compatible facade re-exporting utilities and split algorithm modules:
   - sudoku_utils.py
-  - backtracking_solver.py
-  - cultural_solver.py
+  - Algorithms/backtracking_solver.py
+  - Algorithms/cultural_solver.py
 """
 
-from backtracking_solver import BacktrackingResult, BacktrackingSudokuSolver
-from cultural_solver import BeliefSpace, CulturalResult, CulturalSudokuSolver
+from Algorithms.backtracking_solver import BacktrackingResult, BacktrackingSudokuSolver
+from Algorithms.cultural_solver import BeliefSpace, CulturalResult, CulturalSudokuSolver
 from sudoku_utils import (
     GRID_CONFIGS,
     PRESET_PUZZLES,
