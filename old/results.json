@@ -6,14 +6,14 @@
       "givens": 8,
       "bt_std_iters": 8,
       "bt_std_backtracks": 0,
-      "bt_std_ms": 0.05,
+      "bt_std_ms": 0.03,
       "bt_mrv_iters": 8,
       "bt_mrv_backtracks": 0,
-      "bt_mrv_ms": 0.03,
+      "bt_mrv_ms": 0.02,
       "ca_solve_rate_pct": 100.0,
       "ca_mean_gens": 0.0,
       "ca_mean_conflicts": 0.0,
-      "ca_mean_ms": 0.8
+      "ca_mean_ms": 0.9
     },
     {
       "grid": "4x4",
@@ -21,14 +21,14 @@
       "givens": 6,
       "bt_std_iters": 10,
       "bt_std_backtracks": 0,
-      "bt_std_ms": 0.04,
+      "bt_std_ms": 0.02,
       "bt_mrv_iters": 10,
       "bt_mrv_backtracks": 0,
-      "bt_mrv_ms": 0.06,
+      "bt_mrv_ms": 0.03,
       "ca_solve_rate_pct": 100.0,
       "ca_mean_gens": 0.1,
       "ca_mean_conflicts": 0.0,
-      "ca_mean_ms": 1.0
+      "ca_mean_ms": 0.9
     },
     {
       "grid": "4x4",
@@ -36,14 +36,14 @@
       "givens": 5,
       "bt_std_iters": 19,
       "bt_std_backtracks": 8,
-      "bt_std_ms": 0.06,
+      "bt_std_ms": 0.04,
       "bt_mrv_iters": 11,
       "bt_mrv_backtracks": 0,
-      "bt_mrv_ms": 0.11,
+      "bt_mrv_ms": 0.06,
       "ca_solve_rate_pct": 100.0,
       "ca_mean_gens": 0.9,
       "ca_mean_conflicts": 0.0,
-      "ca_mean_ms": 1.8
+      "ca_mean_ms": 1.7
     },
     {
       "grid": "6x6",
@@ -51,14 +51,14 @@
       "givens": 20,
       "bt_std_iters": 16,
       "bt_std_backtracks": 0,
-      "bt_std_ms": 0.08,
+      "bt_std_ms": 0.04,
       "bt_mrv_iters": 16,
       "bt_mrv_backtracks": 0,
-      "bt_mrv_ms": 0.08,
+      "bt_mrv_ms": 0.04,
       "ca_solve_rate_pct": 100.0,
       "ca_mean_gens": 2.4,
       "ca_mean_conflicts": 0.0,
-      "ca_mean_ms": 5.0
+      "ca_mean_ms": 3.2
     },
     {
       "grid": "6x6",
@@ -66,14 +66,14 @@
       "givens": 14,
       "bt_std_iters": 28,
       "bt_std_backtracks": 6,
-      "bt_std_ms": 0.13,
+      "bt_std_ms": 0.07,
       "bt_mrv_iters": 22,
       "bt_mrv_backtracks": 0,
-      "bt_mrv_ms": 0.14,
+      "bt_mrv_ms": 0.08,
       "ca_solve_rate_pct": 75.0,
       "ca_mean_gens": 42.8,
       "ca_mean_conflicts": 0.5,
-      "ca_mean_ms": 77.5
+      "ca_mean_ms": 49.5
     },
     {
       "grid": "6x6",
@@ -81,14 +81,14 @@
       "givens": 10,
       "bt_std_iters": 66,
       "bt_std_backtracks": 40,
-      "bt_std_ms": 0.26,
+      "bt_std_ms": 0.15,
       "bt_mrv_iters": 26,
       "bt_mrv_backtracks": 0,
-      "bt_mrv_ms": 0.33,
+      "bt_mrv_ms": 0.2,
       "ca_solve_rate_pct": 87.5,
       "ca_mean_gens": 26.5,
       "ca_mean_conflicts": 0.25,
-      "ca_mean_ms": 49.0
+      "ca_mean_ms": 33.4
     },
     {
       "grid": "9x9",
@@ -96,14 +96,14 @@
       "givens": 30,
       "bt_std_iters": 4208,
       "bt_std_backtracks": 4157,
-      "bt_std_ms": 24.6,
+      "bt_std_ms": 14.33,
       "bt_mrv_iters": 51,
       "bt_mrv_backtracks": 0,
-      "bt_mrv_ms": 2.63,
+      "bt_mrv_ms": 1.72,
       "ca_solve_rate_pct": 25.0,
       "ca_mean_gens": 231.4,
       "ca_mean_conflicts": 3.75,
-      "ca_mean_ms": 684.2
+      "ca_mean_ms": 469.7
     },
     {
       "grid": "9x9",
@@ -111,14 +111,14 @@
       "givens": 36,
       "bt_std_iters": 54,
       "bt_std_backtracks": 9,
-      "bt_std_ms": 0.35,
+      "bt_std_ms": 0.31,
       "bt_mrv_iters": 45,
       "bt_mrv_backtracks": 0,
-      "bt_mrv_ms": 0.43,
+      "bt_mrv_ms": 0.45,
       "ca_solve_rate_pct": 50.0,
       "ca_mean_gens": 157.2,
       "ca_mean_conflicts": 2.0,
-      "ca_mean_ms": 446.7
+      "ca_mean_ms": 315.5
     },
     {
       "grid": "9x9",
@@ -126,14 +126,14 @@
       "givens": 23,
       "bt_std_iters": 879417,
       "bt_std_backtracks": 879359,
-      "bt_std_ms": 5307.24,
+      "bt_std_ms": 3175.72,
       "bt_mrv_iters": 6589,
       "bt_mrv_backtracks": 6531,
-      "bt_mrv_ms": 386.62,
+      "bt_mrv_ms": 242.21,
       "ca_solve_rate_pct": 0.0,
       "ca_mean_gens": 300.0,
       "ca_mean_conflicts": 7.0,
-      "ca_mean_ms": 921.7
+      "ca_mean_ms": 633.2
     }
   ],
   "ca_vs_ga": {
@@ -145,7 +145,7 @@
       "mean_generations": 59.9,
       "mean_solved_generations": 42.1,
       "mean_evaluations": 5542.0,
-      "mean_time_ms": 147.1,
+      "mean_time_ms": 102.0,
       "mean_best_curve": [
         35.7,
         32.5,
@@ -601,7 +601,7 @@
       "mean_generations": 126.2,
       "mean_solved_generations": 32.4,
       "mean_evaluations": 11586.0,
-      "mean_time_ms": 202.9,
+      "mean_time_ms": 136.5,
       "mean_best_curve": [
         35.7,
         32.7,
@@ -1059,7 +1059,7 @@
       "mean_generations": 70.9,
       "mean_solved_generations": 49.6,
       "mean_evaluations": 6542.0,
-      "mean_time_ms": 171.9,
+      "mean_time_ms": 115.5,
       "mean_best_curve": [
         35.875,
         32.75,
@@ -1515,7 +1515,7 @@
       "mean_generations": 99.0,
       "mean_solved_generations": 26.4,
       "mean_evaluations": 9095.0,
-      "mean_time_ms": 241.3,
+      "mean_time_ms": 159.9,
       "mean_best_curve": [
         35.875,
         33.5,
@@ -1971,7 +1971,7 @@
       "mean_generations": 142.9,
       "mean_solved_generations": 14.3,
       "mean_evaluations": 13118.0,
-      "mean_time_ms": 332.4,
+      "mean_time_ms": 221.2,
       "mean_best_curve": [
         35.875,
         31.875,
@@ -2427,7 +2427,7 @@
       "mean_generations": 50.6,
       "mean_solved_generations": 50.6,
       "mean_evaluations": 4678.0,
-      "mean_time_ms": 149.9,
+      "mean_time_ms": 101.1,
       "mean_best_curve": [
         35.875,
         33.25,
@@ -2885,7 +2885,7 @@
       "mean_generations": 142.2,
       "mean_solved_generations": 64.5,
       "mean_evaluations": 13062.0,
-      "mean_time_ms": 344.0,
+      "mean_time_ms": 231.3,
       "mean_best_curve": [
         35.875,
         32.0,
@@ -3341,7 +3341,7 @@
       "mean_generations": 51.6,
       "mean_solved_generations": 27.6,
       "mean_evaluations": 4789.0,
-      "mean_time_ms": 136.0,
+      "mean_time_ms": 89.8,
       "mean_best_curve": [
         35.875,
         32.375,
@@ -3797,7 +3797,7 @@
       "mean_generations": 70.9,
       "mean_solved_generations": 49.6,
       "mean_evaluations": 6542.0,
-      "mean_time_ms": 170.2,
+      "mean_time_ms": 124.2,
       "mean_best_curve": [
         35.875,
         32.75,
@@ -4255,7 +4255,7 @@
       "mean_generations": 90.2,
       "mean_solved_generations": 71.7,
       "mean_evaluations": 8297.0,
-      "mean_time_ms": 170.2,
+      "mean_time_ms": 135.5,
       "mean_best_curve": [
         35.875,
         33.0,
@@ -4711,7 +4711,7 @@
       "mean_generations": 135.0,
       "mean_solved_generations": 50.0,
       "mean_evaluations": 12378.0,
-      "mean_time_ms": 264.6,
+      "mean_time_ms": 200.1,
       "mean_best_curve": [
         35.875,
         32.875,
@@ -5167,7 +5167,7 @@
       "mean_generations": 70.9,
       "mean_solved_generations": 49.6,
       "mean_evaluations": 6542.0,
-      "mean_time_ms": 171.8,
+      "mean_time_ms": 115.4,
       "mean_best_curve": [
         35.875,
         32.75,
@@ -5625,7 +5625,7 @@
       "mean_generations": 102.2,
       "mean_solved_generations": 63.0,
       "mean_evaluations": 2817.0,
-      "mean_time_ms": 70.5,
+      "mean_time_ms": 52.0,
       "mean_best_curve": [
         37.5,
         34.5,
@@ -6081,7 +6081,7 @@
       "mean_generations": 44.2,
       "mean_solved_generations": 19.1,
       "mean_evaluations": 2469.0,
-      "mean_time_ms": 60.5,
+      "mean_time_ms": 44.9,
       "mean_best_curve": [
         36.875,
         33.375,
@@ -6537,7 +6537,7 @@
       "mean_generations": 70.9,
       "mean_solved_generations": 49.6,
       "mean_evaluations": 6542.0,
-      "mean_time_ms": 174.2,
+      "mean_time_ms": 117.4,
       "mean_best_curve": [
         35.875,
         32.75,
@@ -6993,7 +6993,7 @@
       "mean_generations": 106.4,
       "mean_solved_generations": 38.2,
       "mean_evaluations": 17623.0,
-      "mean_time_ms": 459.1,
+      "mean_time_ms": 318.7,
       "mean_best_curve": [
         34.625,
         31.625,
@@ -7451,7 +7451,7 @@
       "mean_generations": 102.8,
       "mean_solved_generations": 32.4,
       "mean_evaluations": 9443.0,
-      "mean_time_ms": 166.2,
+      "mean_time_ms": 105.6,
       "mean_best_curve": [
         35.875,
         33.0,
@@ -7907,7 +7907,7 @@
       "mean_generations": 143.1,
       "mean_solved_generations": 15.0,
       "mean_evaluations": 13130.0,
-      "mean_time_ms": 285.3,
+      "mean_time_ms": 194.7,
       "mean_best_curve": [
         35.875,
         32.875,
@@ -8363,7 +8363,7 @@
       "mean_generations": 70.9,
       "mean_solved_generations": 49.6,
       "mean_evaluations": 6542.0,
-      "mean_time_ms": 170.4,
+      "mean_time_ms": 124.0,
       "mean_best_curve": [
         35.875,
         32.75,
@@ -8819,7 +8819,7 @@
       "mean_generations": 91.5,
       "mean_solved_generations": 14.4,
       "mean_evaluations": 8431.0,
-      "mean_time_ms": 258.4,
+      "mean_time_ms": 184.0,
       "mean_best_curve": [
         35.875,
         32.0,
@@ -9277,7 +9277,7 @@
       "mean_generations": 39.6,
       "mean_solved_generations": 13.9,
       "mean_evaluations": 4094.0,
-      "mean_time_ms": 104.1,
+      "mean_time_ms": 76.2,
       "mean_best_curve": [
         35.875,
         32.25,
@@ -9733,7 +9733,7 @@
       "mean_generations": 159.6,
       "mean_solved_generations": 59.0,
       "mean_evaluations": 15445.0,
-      "mean_time_ms": 398.0,
+      "mean_time_ms": 331.3,
       "mean_best_curve": [
         35.875,
         32.25,
@@ -10189,7 +10189,7 @@
       "mean_generations": 90.0,
       "mean_solved_generations": 46.7,
       "mean_evaluations": 7846.0,
-      "mean_time_ms": 208.8,
+      "mean_time_ms": 192.1,
       "mean_best_curve": [
         35.875,
         32.75,
@@ -10645,7 +10645,7 @@
       "mean_generations": 75.4,
       "mean_solved_generations": 27.2,
       "mean_evaluations": 7712.0,
-      "mean_time_ms": 195.7,
+      "mean_time_ms": 180.3,
       "mean_best_curve": [
         35.875,
         32.25,
