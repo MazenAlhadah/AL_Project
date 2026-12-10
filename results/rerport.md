@@ -8,7 +8,7 @@
 | :--- | :--- |
 | **Project Number & Title** | #12 Sudoku Puzzle Solver (Backtracking, Genetic Algorithm, and Memetic Algorithm) |
 | **Development Platform** | Python 3, Tkinter (GUI), Matplotlib (Plots), JSON & CSV for data and logs |
-| **Shared Folder Link** | https://github.com/MazenAlhadah/AI_Project |
+| **Shared Folder Link** | https://github.com/MazenAlhadah/AL_Project |
 
 ### Team Members & Roles
 
