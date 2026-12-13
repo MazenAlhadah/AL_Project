@@ -42,7 +42,12 @@ In this project, we built a Python desktop application that solves Sudoku puzzle
 | Application | How It Works | Similarities | Differences |
 | :--- | :--- | :--- | :--- |
 | **Hodoku** | Uses human logic rules and falls back to Backtracking | Highlights cells step by step and checks board rules automatically. | Only supports $9 \times 9$ boards and does not include GA or MA. |
-| **Online Sudoku Solvers** | Standard Backtracking or Exact Cover algorithms | Fast solving and lets users type custom boards. | Shows only the final answer without iteration counts, conflicts, or algorithm comparisons. |
+| **SudokuWiki Solver (Web)** | SApplies logical strategies one step at a time on candidate digits | Custom puzzle input, forward and backward steps | Explains human strategies; no evolutionary algorithms or convergence plots |
+| **Sudoku.com (Mobile)** | A game where the user solves, helped by hints and auto-check | Difficulty levels, error highlighting | Built for playing, not for comparing solving algorithms |
+
+HoDoKu: https://hodoku.sourceforge.net
+SudokuWiki: https://sudokuwiki.org/sudoku.htm
+Sudoku.com: https://easybrain.com/sudoku
 
 ---
 <div style="page-break-after: always;"></div>
@@ -454,6 +459,42 @@ Overall, the project demonstrates the strengths and limitations of exact search 
 | Memetic Algorithm | Combines global exploration with local improvement, achieving higher success rates than the baseline GA in our experiments. | Local search increases computational cost and may still become trapped in local optima. |
 
 The experimental results indicate that Backtracking is the most reliable approach for the tested Sudoku instances, while GA and MA provide useful opportunities to investigate evolutionary search and the impact of different optimization operators.
+
+<div style="page-break-after: always;"></div>
+
+
+### Advantages and Disadvantages
+
+| Algorithm | Advantages | Disadvantages |
+|---|---|---|
+| **Backtracking (MRV)** | Complete and exact. Solved 81/81 runs in about 2 ms on average. Can prove that a puzzle has no solution if the search finishes before the timeout. | Exponential in the worst case. Its cost depends on the puzzle and on cell and value ordering. |
+| **Genetic Algorithm (GA)** | Explores many candidate boards at once. Row-permutation encoding keeps clues and rows always valid. Solved all 4×4 runs. | Not guaranteed to find a solution and cannot prove unsolvability. Stuck in local optima: 0% on 9×9 Medium and Hard. Sensitive to parameters. |
+| **Memetic Algorithm (MA)** | Local search repairs conflicts early. Success rose to 81.48% (GA: 64.20%), and on 6×6 Hard to 88.89% (GA: 11.11%). | About 3× more fitness evaluations than GA and slower on average. Still weak on 9×9 Medium (33.33%) and Hard (11.11%). Adds more parameters to tune. |
+
+### Why They Behave This Way
+
+**Backtracking:**
+
+Backtracking rejects an illegal digit immediately and MRV picks the most constrained cell first, so large parts of the search tree are never explored.
+
+**Genetic Algorithm (GA):**
+
+GA guarantees valid rows only, while columns and boxes are strongly linked. A change that removes one conflict often creates another, and row-level crossover cannot rearrange digits inside a row.
+
+**Memetic Algorithm (MA):**
+
+MA adds hill climbing, which fixes many of these conflicts. It accepts only strictly better swaps, so it can also get trapped when a solution needs several changes at once.
+
+### Summary
+
+| Criterion | Best |
+|---|---|
+| Speed (average) | Backtracking |
+| Reliability | Backtracking |
+| Best evolutionary method | Memetic |
+| Fewer fitness evaluations (GA vs. MA) | GA |
+
+<div style="page-break-after: always;"></div>
 
 
 ## 9. References
