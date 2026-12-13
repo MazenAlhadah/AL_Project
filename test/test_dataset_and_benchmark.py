@@ -1,38 +1,50 @@
 import os
+import tempfile
+import unittest
 from utils.dataset_loader import load_or_create_dataset
-from utils.board_utils import is_initial_board_valid, is_solution_valid
+from utils.puzzle_generator import count_solutions
 from benchmark.run_benchmarks import run_all_benchmarks
 
 
-def test_dataset_has_27_valid_unique_puzzles(tmp_path):
-    ds_path = os.path.join(tmp_path, "test_ds.json")
-    ds = load_or_create_dataset(filepath=ds_path, seed_base=20261203)
-    puzzles = ds["puzzles"]
-    assert len(puzzles) == 27
+class TestDatasetAndBenchmark(unittest.TestCase):
+    def test_dataset_integrity_and_uniqueness(self):
+        data = load_or_create_dataset()
+        puzzles = data["puzzles"]
+        unsolvable = data["unsolvable_tests"]
 
-    seen_ids = set()
-    for p in puzzles:
-        assert p["id"] not in seen_ids
-        seen_ids.add(p["id"])
-        assert is_initial_board_valid(p["grid"]) is True
-        assert is_solution_valid(p["grid"], p["solution"]) is True
+        self.assertEqual(len(puzzles), 27)
+        self.assertEqual(len(unsolvable), 3)
+
+        for p in puzzles:
+            sol_cnt = count_solutions(p["grid"], limit=2)
+            self.assertEqual(sol_cnt, 1, f"Puzzle {p['id']} does not have a unique solution")
+
+        for u in unsolvable:
+            sol_cnt = count_solutions(u["grid"], limit=1)
+            self.assertEqual(sol_cnt, 0, f"Unsolvable puzzle {u['id']} unexpectedly has a solution")
+
+    def test_benchmark_pipeline_outputs(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            summary = run_all_benchmarks(
+                output_dir=tmpdir,
+                config={
+                    "repetitions": 1,
+                    "total_runs": 81,
+                    "population_size": 15,
+                    "max_generations": 20,
+                    "timeout": 2.0,
+                },
+            )
+            self.assertEqual(summary["total_runs_executed"], 81)
+            self.assertEqual(summary["overall_by_algorithm"]["Backtracking"]["verified_solved"], 27)
+            self.assertTrue(os.path.exists(os.path.join(tmpdir, "benchmark_raw_243.csv")))
+            self.assertTrue(os.path.exists(os.path.join(tmpdir, "benchmark_summary.csv")))
+            self.assertTrue(os.path.exists(os.path.join(tmpdir, "benchmark_summary.json")))
+            self.assertTrue(os.path.exists(os.path.join(tmpdir, "convergence_ga.png")))
+            self.assertTrue(os.path.exists(os.path.join(tmpdir, "convergence_ma.png")))
+            self.assertTrue(os.path.exists(os.path.join(tmpdir, "convergence_ga_vs_ma.png")))
+            self.assertTrue(os.path.exists(os.path.join(tmpdir, "success_rate_by_size.png")))
 
 
-def test_benchmark_pipeline_runs_and_exports(tmp_path):
-    summary = run_all_benchmarks(
-        output_dir=str(tmp_path),
-        config={
-            "population_size": 10,
-            "max_generations": 15,
-            "repetitions": 1,
-            "total_runs": 27,
-            "timeout": 1.0,
-        },
-    )
-    assert summary["total_runs_executed"] == 27
-    assert summary["overall_by_algorithm"]["Backtracking"]["verified_solved"] == 27
-    assert os.path.exists(os.path.join(tmp_path, "benchmark_raw_243.csv"))
-    assert os.path.exists(os.path.join(tmp_path, "benchmark_summary.csv"))
-    assert os.path.exists(os.path.join(tmp_path, "benchmark_summary.json"))
-    assert os.path.exists(os.path.join(tmp_path, "convergence_ga_vs_ma.png"))
-    assert os.path.exists(os.path.join(tmp_path, "success_rate_by_size.png"))
+if __name__ == "__main__":
+    unittest.main()

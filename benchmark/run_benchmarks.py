@@ -4,7 +4,7 @@ import os
 import statistics
 import matplotlib
 
-matplotlib.use("Agg")  # Headless safe rendering for saving plots
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from utils.dataset_loader import load_or_create_dataset
@@ -27,7 +27,7 @@ BENCHMARK_CONFIG = {
     "local_search_rate": 1.0,
     "local_search_steps": 5,
     "seed_base": 20261203,
-    "timeout": 5.0,
+    "timeout": 30.0,
 }
 
 
@@ -46,7 +46,10 @@ def run_all_benchmarks(output_dir: str | None = None, config: dict | None = None
     assert len(puzzles) == cfg["puzzles_count"], f"Expected {cfg['puzzles_count']} puzzles, got {len(puzzles)}"
 
     raw_rows = []
-    convergence_traces = {"GA": {}, "MA": {}}
+    convergence_traces = {
+        "GA": {"best": {}, "avg": {}},
+        "MA": {"best": {}, "avg": {}},
+    }
     run_counter = 0
 
     for puzzle in puzzles:
@@ -103,22 +106,23 @@ def run_all_benchmarks(output_dir: str | None = None, config: dict | None = None
                         "verified_solved": verified_solved,
                         "time_sec": round(metrics["time"], 6),
                         "iterations": metrics["iterations"],
+                        "evaluations": metrics.get("evaluations", metrics["iterations"]),
                         "final_conflicts": metrics["conflicts"],
                         "status": metrics["status"],
                     }
                 )
 
-                if algo in ("GA", "MA") and metrics["history"]:
-                    convergence_traces[algo].setdefault(size, []).append(metrics["history"])
+                if algo in ("GA", "MA") and metrics.get("history"):
+                    convergence_traces[algo]["best"].setdefault(size, []).append(metrics["history"])
+                    if metrics.get("avg_history"):
+                        convergence_traces[algo]["avg"].setdefault(size, []).append(metrics["avg_history"])
 
-    # Export raw CSV
     raw_csv_path = os.path.join(output_dir, "benchmark_raw_243.csv")
     with open(raw_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(raw_rows[0].keys()))
         writer.writeheader()
         writer.writerows(raw_rows)
 
-    # Aggregate statistics grouped by (algorithm, size, difficulty) and overall by algorithm
     summary_rows = []
     for algo in cfg["algorithms"]:
         for size in (4, 6, 9):
@@ -128,6 +132,7 @@ def run_all_benchmarks(output_dir: str | None = None, config: dict | None = None
                 solved_cnt = sum(1 for r in subset if r["verified_solved"])
                 times = [r["time_sec"] for r in subset]
                 iters = [r["iterations"] for r in subset]
+                evals = [r["evaluations"] for r in subset]
                 confs = [r["final_conflicts"] for r in subset]
                 summary_rows.append(
                     {
@@ -140,6 +145,7 @@ def run_all_benchmarks(output_dir: str | None = None, config: dict | None = None
                         "avg_time_sec": round(statistics.mean(times), 6),
                         "std_time_sec": round(statistics.pstdev(times), 6),
                         "avg_iterations": round(statistics.mean(iters), 2),
+                        "avg_evaluations": round(statistics.mean(evals), 2),
                         "avg_final_conflicts": round(statistics.mean(confs), 2),
                     }
                 )
@@ -155,6 +161,7 @@ def run_all_benchmarks(output_dir: str | None = None, config: dict | None = None
             "success_rate_pct": round((solved_cnt / n) * 100.0, 2),
             "avg_time_sec": round(statistics.mean(r["time_sec"] for r in subset), 6),
             "avg_iterations": round(statistics.mean(r["iterations"] for r in subset), 2),
+            "avg_evaluations": round(statistics.mean(r["evaluations"] for r in subset), 2),
             "avg_final_conflicts": round(statistics.mean(r["final_conflicts"] for r in subset), 2),
         }
 
@@ -174,25 +181,53 @@ def run_all_benchmarks(output_dir: str | None = None, config: dict | None = None
     with open(summary_json_path, "w", encoding="utf-8") as f:
         json.dump(full_json, f, indent=2)
 
-    # Generate Plots for Report
     _save_plots(output_dir, convergence_traces, summary_rows)
-
     return full_json
 
 
+def _mean_curve(traces: list[list[float]]) -> list[float]:
+    max_len = max(len(t) for t in traces)
+    padded = [t + [t[-1]] * (max_len - len(t)) for t in traces]
+    return [sum(step_vals) / len(step_vals) for step_vals in zip(*padded)]
+
+
+def _save_single_algo_plot(output_dir: str, algo: str, algo_traces: dict, color: str, filename: str):
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.2))
+    for idx, size in enumerate((4, 6, 9)):
+        ax = axes[idx]
+        best_traces = algo_traces["best"].get(size, [])
+        avg_traces = algo_traces["avg"].get(size, [])
+        if best_traces:
+            best_curve = _mean_curve(best_traces)
+            ax.plot(range(len(best_curve)), best_curve, label="Best Conflicts", color=color, linewidth=2)
+        if avg_traces:
+            avg_curve = _mean_curve(avg_traces)
+            ax.plot(range(len(avg_curve)), avg_curve, label="Population Avg", color="#64748B", linestyle="--", linewidth=1.6)
+        ax.set_title(f"{algo} — {size}x{size} Convergence")
+        ax.set_xlabel("Generation")
+        ax.set_ylabel("Mean Conflicts")
+        ax.grid(True, linestyle="--", alpha=0.5)
+        ax.legend()
+    plt.tight_layout()
+    plt.savefig(os.path.join(output_dir, filename), dpi=200)
+    plt.close(fig)
+
+
 def _save_plots(output_dir: str, convergence_traces: dict, summary_rows: list[dict]):
-    # 1. Average GA vs MA Convergence Curve (9x9)
+    # 1. Separate GA and MA convergence plots (Best + Population Average)
+    _save_single_algo_plot(output_dir, "GA", convergence_traces["GA"], "#DC2626", "convergence_ga.png")
+    _save_single_algo_plot(output_dir, "MA", convergence_traces["MA"], "#2563EB", "convergence_ma.png")
+
+    # 2. Combined GA vs MA Convergence Curve
     fig, axes = plt.subplots(1, 3, figsize=(14, 4.2))
     for idx, size in enumerate((4, 6, 9)):
         ax = axes[idx]
         for algo, color in (("GA", "#DC2626"), ("MA", "#2563EB")):
-            traces = convergence_traces.get(algo, {}).get(size, [])
+            traces = convergence_traces[algo]["best"].get(size, [])
             if traces:
-                max_len = max(len(t) for t in traces)
-                padded = [t + [t[-1]] * (max_len - len(t)) for t in traces]
-                avg_curve = [sum(step_vals) / len(step_vals) for step_vals in zip(*padded)]
-                ax.plot(range(len(avg_curve)), avg_curve, label=algo, color=color, linewidth=2)
-        ax.set_title(f"{size}x{size} Mean Convergence")
+                avg_curve = _mean_curve(traces)
+                ax.plot(range(len(avg_curve)), avg_curve, label=f"{algo} (Best)", color=color, linewidth=2)
+        ax.set_title(f"{size}x{size} GA vs MA Best Convergence")
         ax.set_xlabel("Generation")
         ax.set_ylabel("Mean Conflicts")
         ax.grid(True, linestyle="--", alpha=0.5)
@@ -201,7 +236,7 @@ def _save_plots(output_dir: str, convergence_traces: dict, summary_rows: list[di
     plt.savefig(os.path.join(output_dir, "convergence_ga_vs_ma.png"), dpi=200)
     plt.close(fig)
 
-    # 2. Success Rate by Size Bar Chart
+    # 3. Success Rate by Size Bar Chart
     fig2, ax2 = plt.subplots(figsize=(7.5, 4.5))
     sizes = ["4x4", "6x6", "9x9"]
     x = range(len(sizes))
@@ -231,4 +266,8 @@ if __name__ == "__main__":
     summary = run_all_benchmarks()
     print(f"Completed {summary['total_runs_executed']} benchmark runs successfully.")
     for algo, stats in summary["overall_by_algorithm"].items():
-        print(f"  {algo:13s} -> Success: {stats['success_rate_pct']:6.2f}% | Avg Time: {stats['avg_time_sec']:.5f}s | Avg Conflicts: {stats['avg_final_conflicts']:.2f}")
+        print(
+            f"  {algo:13s} -> Success: {stats['success_rate_pct']:6.2f}% | "
+            f"Avg Time: {stats['avg_time_sec']:.5f}s | Avg Evals: {stats['avg_evaluations']:.1f} | "
+            f"Avg Conflicts: {stats['avg_final_conflicts']:.2f}"
+        )

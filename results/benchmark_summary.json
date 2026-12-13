@@ -13,10 +13,10 @@
     "mutation_rate": 0.1,
     "crossover_rate": 0.9,
     "elitism": 2,
-    "local_search_rate": 0.3,
+    "local_search_rate": 1.0,
     "local_search_steps": 5,
     "seed_base": 20261203,
-    "timeout": 5.0
+    "timeout": 30.0
   },
   "total_runs_executed": 243,
   "overall_by_algorithm": {
@@ -24,25 +24,28 @@
       "total_runs": 81,
       "verified_solved": 81,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.001613,
+      "avg_time_sec": 0.001997,
       "avg_iterations": 54.56,
+      "avg_evaluations": 54.56,
       "avg_final_conflicts": 0
     },
     "GA": {
       "total_runs": 81,
       "verified_solved": 52,
       "success_rate_pct": 64.2,
-      "avg_time_sec": 0.144531,
-      "avg_iterations": 114.62,
-      "avg_final_conflicts": 1.53
+      "avg_time_sec": 0.199016,
+      "avg_iterations": 113.59,
+      "avg_evaluations": 5523.74,
+      "avg_final_conflicts": 1.6
     },
     "MA": {
       "total_runs": 81,
-      "verified_solved": 55,
-      "success_rate_pct": 67.9,
-      "avg_time_sec": 0.267644,
-      "avg_iterations": 103.37,
-      "avg_final_conflicts": 1.35
+      "verified_solved": 66,
+      "success_rate_pct": 81.48,
+      "avg_time_sec": 0.662011,
+      "avg_iterations": 58.78,
+      "avg_evaluations": 17277.12,
+      "avg_final_conflicts": 0.64
     }
   },
   "grouped_breakdown": [
@@ -53,9 +56,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 6.4e-05,
-      "std_time_sec": 2.3e-05,
+      "avg_time_sec": 7.1e-05,
+      "std_time_sec": 2.2e-05,
       "avg_iterations": 6,
+      "avg_evaluations": 6,
       "avg_final_conflicts": 0
     },
     {
@@ -65,9 +69,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 6.6e-05,
-      "std_time_sec": 9e-06,
+      "avg_time_sec": 0.000136,
+      "std_time_sec": 6.7e-05,
       "avg_iterations": 8,
+      "avg_evaluations": 8,
       "avg_final_conflicts": 0
     },
     {
@@ -77,9 +82,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 8.5e-05,
-      "std_time_sec": 1.7e-05,
+      "avg_time_sec": 0.000104,
+      "std_time_sec": 5e-05,
       "avg_iterations": 10,
+      "avg_evaluations": 10,
       "avg_final_conflicts": 0
     },
     {
@@ -89,9 +95,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.000242,
-      "std_time_sec": 0.000125,
+      "avg_time_sec": 0.000176,
+      "std_time_sec": 2.3e-05,
       "avg_iterations": 14,
+      "avg_evaluations": 14,
       "avg_final_conflicts": 0
     },
     {
@@ -101,9 +108,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.000326,
-      "std_time_sec": 0.000197,
+      "avg_time_sec": 0.000261,
+      "std_time_sec": 3.5e-05,
       "avg_iterations": 19,
+      "avg_evaluations": 19,
       "avg_final_conflicts": 0
     },
     {
@@ -113,9 +121,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.000352,
-      "std_time_sec": 5.8e-05,
+      "avg_time_sec": 0.000463,
+      "std_time_sec": 0.000148,
       "avg_iterations": 23,
+      "avg_evaluations": 23,
       "avg_final_conflicts": 0
     },
     {
@@ -125,9 +134,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.000665,
-      "std_time_sec": 7.2e-05,
+      "avg_time_sec": 0.000851,
+      "std_time_sec": 0.000334,
       "avg_iterations": 36,
+      "avg_evaluations": 36,
       "avg_final_conflicts": 0
     },
     {
@@ -137,9 +147,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.001749,
-      "std_time_sec": 0.00032,
+      "avg_time_sec": 0.00236,
+      "std_time_sec": 0.000799,
       "avg_iterations": 45,
+      "avg_evaluations": 45,
       "avg_final_conflicts": 0
     },
     {
@@ -149,9 +160,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.010967,
-      "std_time_sec": 0.010253,
+      "avg_time_sec": 0.013548,
+      "std_time_sec": 0.012412,
       "avg_iterations": 330,
+      "avg_evaluations": 330,
       "avg_final_conflicts": 0
     },
     {
@@ -161,9 +173,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.000567,
-      "std_time_sec": 7.2e-05,
+      "avg_time_sec": 0.000743,
+      "std_time_sec": 0.000275,
       "avg_iterations": 0,
+      "avg_evaluations": 50,
       "avg_final_conflicts": 0
     },
     {
@@ -173,9 +186,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.001054,
-      "std_time_sec": 0.001354,
+      "avg_time_sec": 0.001798,
+      "std_time_sec": 0.001975,
       "avg_iterations": 1.11,
+      "avg_evaluations": 103.33,
       "avg_final_conflicts": 0
     },
     {
@@ -185,9 +199,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.001706,
-      "std_time_sec": 0.00072,
+      "avg_time_sec": 0.002193,
+      "std_time_sec": 0.001086,
       "avg_iterations": 1.33,
+      "avg_evaluations": 114,
       "avg_final_conflicts": 0
     },
     {
@@ -197,9 +212,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.00524,
-      "std_time_sec": 0.003478,
+      "avg_time_sec": 0.008133,
+      "std_time_sec": 0.007624,
       "avg_iterations": 3.89,
+      "avg_evaluations": 236.67,
       "avg_final_conflicts": 0
     },
     {
@@ -209,9 +225,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.016269,
-      "std_time_sec": 0.005507,
+      "avg_time_sec": 0.018958,
+      "std_time_sec": 0.005672,
       "avg_iterations": 14.89,
+      "avg_evaluations": 764.67,
       "avg_final_conflicts": 0
     },
     {
@@ -221,9 +238,10 @@
       "runs": 9,
       "solved_count": 1,
       "success_rate_pct": 11.11,
-      "avg_time_sec": 0.220903,
-      "std_time_sec": 0.075345,
+      "avg_time_sec": 0.348931,
+      "std_time_sec": 0.146728,
       "avg_iterations": 268,
+      "avg_evaluations": 12977.89,
       "avg_final_conflicts": 1.78
     },
     {
@@ -231,24 +249,26 @@
       "size": "9x9",
       "difficulty": "Easy",
       "runs": 9,
-      "solved_count": 5,
-      "success_rate_pct": 55.56,
-      "avg_time_sec": 0.211623,
-      "std_time_sec": 0.183044,
-      "avg_iterations": 152,
-      "avg_final_conflicts": 1.56
+      "solved_count": 6,
+      "success_rate_pct": 66.67,
+      "avg_time_sec": 0.236349,
+      "std_time_sec": 0.217393,
+      "avg_iterations": 133.11,
+      "avg_evaluations": 6467.11,
+      "avg_final_conflicts": 1.33
     },
     {
       "algorithm": "GA",
       "size": "9x9",
       "difficulty": "Medium",
       "runs": 9,
-      "solved_count": 1,
-      "success_rate_pct": 11.11,
-      "avg_time_sec": 0.419986,
-      "std_time_sec": 0.033833,
-      "avg_iterations": 290.33,
-      "avg_final_conflicts": 3.33
+      "solved_count": 0,
+      "success_rate_pct": 0.0,
+      "avg_time_sec": 0.551462,
+      "std_time_sec": 0.050192,
+      "avg_iterations": 300,
+      "avg_evaluations": 14505.56,
+      "avg_final_conflicts": 4.11
     },
     {
       "algorithm": "GA",
@@ -257,10 +277,11 @@
       "runs": 9,
       "solved_count": 0,
       "success_rate_pct": 0.0,
-      "avg_time_sec": 0.423434,
-      "std_time_sec": 0.008338,
+      "avg_time_sec": 0.622579,
+      "std_time_sec": 0.077239,
       "avg_iterations": 300,
-      "avg_final_conflicts": 7.11
+      "avg_evaluations": 14494.44,
+      "avg_final_conflicts": 7.22
     },
     {
       "algorithm": "MA",
@@ -269,9 +290,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.000806,
-      "std_time_sec": 5.7e-05,
+      "avg_time_sec": 0.002144,
+      "std_time_sec": 0.00073,
       "avg_iterations": 0,
+      "avg_evaluations": 152.67,
       "avg_final_conflicts": 0
     },
     {
@@ -281,9 +303,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.001015,
-      "std_time_sec": 0.000307,
-      "avg_iterations": 0.11,
+      "avg_time_sec": 0.00285,
+      "std_time_sec": 0.000489,
+      "avg_iterations": 0,
+      "avg_evaluations": 235.56,
       "avg_final_conflicts": 0
     },
     {
@@ -293,9 +316,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.001371,
-      "std_time_sec": 0.000311,
-      "avg_iterations": 0.11,
+      "avg_time_sec": 0.00439,
+      "std_time_sec": 0.00142,
+      "avg_iterations": 0,
+      "avg_evaluations": 276.89,
       "avg_final_conflicts": 0
     },
     {
@@ -305,9 +329,10 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.004519,
-      "std_time_sec": 0.001867,
-      "avg_iterations": 0.78,
+      "avg_time_sec": 0.007673,
+      "std_time_sec": 0.001866,
+      "avg_iterations": 0.11,
+      "avg_evaluations": 317.33,
       "avg_final_conflicts": 0
     },
     {
@@ -317,58 +342,63 @@
       "runs": 9,
       "solved_count": 9,
       "success_rate_pct": 100.0,
-      "avg_time_sec": 0.012354,
-      "std_time_sec": 0.00459,
-      "avg_iterations": 6.11,
+      "avg_time_sec": 0.014658,
+      "std_time_sec": 0.006902,
+      "avg_iterations": 1.11,
+      "avg_evaluations": 600.78,
       "avg_final_conflicts": 0
     },
     {
       "algorithm": "MA",
       "size": "6x6",
       "difficulty": "Hard",
-      "runs": 9,
-      "solved_count": 2,
-      "success_rate_pct": 22.22,
-      "avg_time_sec": 0.434652,
-      "std_time_sec": 0.155649,
-      "avg_iterations": 260.67,
-      "avg_final_conflicts": 1.56
-    },
-    {
-      "algorithm": "MA",
-      "size": "9x9",
-      "difficulty": "Easy",
       "runs": 9,
       "solved_count": 8,
       "success_rate_pct": 88.89,
-      "avg_time_sec": 0.185181,
-      "std_time_sec": 0.252816,
-      "avg_iterations": 62.56,
-      "avg_final_conflicts": 0.44
+      "avg_time_sec": 0.213382,
+      "std_time_sec": 0.495079,
+      "avg_iterations": 36.78,
+      "avg_evaluations": 10940.22,
+      "avg_final_conflicts": 0.22
+    },
+    {
+      "algorithm": "MA",
+      "size": "9x9",
+      "difficulty": "Easy",
+      "runs": 9,
+      "solved_count": 9,
+      "success_rate_pct": 100.0,
+      "avg_time_sec": 0.070935,
+      "std_time_sec": 0.015127,
+      "avg_iterations": 6.22,
+      "avg_evaluations": 2089.44,
+      "avg_final_conflicts": 0
     },
     {
       "algorithm": "MA",
       "size": "9x9",
       "difficulty": "Medium",
       "runs": 9,
-      "solved_count": 0,
-      "success_rate_pct": 0.0,
-      "avg_time_sec": 0.898173,
-      "std_time_sec": 0.034696,
-      "avg_iterations": 300,
-      "avg_final_conflicts": 4.67
+      "solved_count": 3,
+      "success_rate_pct": 33.33,
+      "avg_time_sec": 2.506849,
+      "std_time_sec": 1.46133,
+      "avg_iterations": 215.44,
+      "avg_evaluations": 62647.11,
+      "avg_final_conflicts": 2.44
     },
     {
       "algorithm": "MA",
       "size": "9x9",
       "difficulty": "Hard",
       "runs": 9,
-      "solved_count": 0,
-      "success_rate_pct": 0.0,
-      "avg_time_sec": 0.870724,
-      "std_time_sec": 0.007033,
-      "avg_iterations": 300,
-      "avg_final_conflicts": 5.44
+      "solved_count": 1,
+      "success_rate_pct": 11.11,
+      "avg_time_sec": 3.135216,
+      "std_time_sec": 1.068485,
+      "avg_iterations": 269.33,
+      "avg_evaluations": 78234.11,
+      "avg_final_conflicts": 3.11
     }
   ]
 }

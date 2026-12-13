@@ -1,5 +1,5 @@
 import time
-from utils.board_utils import is_valid_move, is_initial_board_valid, clone_board, count_conflicts
+from utils.board_utils import is_valid_move, clone_board, count_conflicts
 
 
 class BacktrackingSolver:
@@ -48,7 +48,6 @@ class BacktrackingSolver:
             "status": "Unsolvable",
             "history": [],
         }
-
 
         timed_out = [False]
 
