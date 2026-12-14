@@ -95,7 +95,7 @@ We formulate Sudoku under two complementary representations matching our exact s
    - **Actions / Operators:**
      - *Row-Wise Crossover:* Exchanges whole valid rows between two parent boards (`uniform_row`, `single_point_row`, or `two_point_row`).
      - *Intra-Row Mutation:* Applies either `swap` (exchanging two non-fixed cells in a row) or `inversion` (reversing a sub-segment of non-fixed cells in a row), strictly preserving row permutations and fixed clues.
-     - *Local Search Move (MA):* Swaps two non-fixed cells within a row (`targeted` on conflicting cells or `random`) and accepts the move if $\text{Conflicts}(B') \le \text{Conflicts}(B)$.
+     - *Local Search Move (MA):* Swaps two non-fixed cells within a row (`targeted` on conflicting cells or `random`) and accepts the move if $\text{Conflicts}(B') < \text{Conflicts}(B)$.
    - **State Space Size:** Because every row $r$ with $m_r$ empty cells is constrained to valid permutations of missing digits, the effective state space size is reduced from $N^k$ down to $\prod_{r=0}^{N-1} (m_r!)$, which is bounded above by $(N!)^N$ ($\approx 1.09 \times 10^{50}$ for $9 \times 9$, $\approx 1.39 \times 10^{17}$ for $6 \times 6$, and $\approx 3.32 \times 10^5$ for $4 \times 4$).
 
 ---
@@ -164,8 +164,8 @@ The codebase is modularized into five packages:
 #### 4.3 Memetic Algorithm (`algorithms/memetic.py`)
 `MemeticSolver` extends `GeneticSolver` by coupling global evolutionary search with individual local hill-climbing (`_local_search`):
 - **Local Search Mechanism**: Applied to initial individuals, restarted individuals (stagnation threshold = 80 generations), and newly generated offspring (with probability `local_search_rate`, default `1.0`) for up to `local_search_steps` (default `5`) iterations per individual:
-  - **Targeted Local Search (Default)**: Identifies rows containing cells involved in column or box conflicts, selects a conflicting non-fixed cell and another non-fixed cell in the same row, swaps them, and accepts the swap if $f(B') \le f(B)$ (reverting otherwise).
-  - **Random Local Search**: Picks a random row with at least two non-fixed cells, swaps two random non-fixed cells, and accepts the move if $f(B') \le f(B)$.
+  - **Targeted Local Search (Default)**: Identifies rows containing cells involved in column or box conflicts, selects a conflicting non-fixed cell and another non-fixed cell in the same row, swaps them, and accepts the swap if $f(B') < f(B)$ (reverting otherwise).
+  - **Random Local Search**: Picks a random row with at least two non-fixed cells, swaps two random non-fixed cells, and accepts the move if $f(B') < f(B)$.
 - **Evaluation Accounting**: Every initial evaluation, offspring evaluation, and local search trial increments `evaluations` accurately so computational effort is tracked fairly alongside wall-clock time.
 
 ---
